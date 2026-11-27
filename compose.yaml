@@ -1,0 +1,31 @@
+
+services:
+  backend:
+    build:
+      context: ./back_end
+    image: drone-detection-backend:1.0
+    environment:
+      WEIGHTS_DIR: /models
+    volumes:
+      - ./back_end/weights:/models:ro
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    restart: unless-stopped
+  frontend:
+    build:
+      context: ./front_end
+    image: drone-detection-frontend:1.0
+    environment:
+      API_URL: http://backend:8000
+    ports:
+      - "7860:7860"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
