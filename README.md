@@ -290,11 +290,6 @@ Mode "sahi":  1 + N lần forward → chậm hơn nhưng detect tốt hơn
 
 ---
 
-## 📄 License
-
-*Chưa có license.*
-
----
 
 <p align="center">
   Made with ❤️ for drone object detection research
